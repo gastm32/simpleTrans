@@ -1,0 +1,20 @@
+{
+  "name": "snaplex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "随译 SnapLex - 截图翻译 + 划词查词英语学习工具（monorepo）",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:dict": "python packages/dict-tools/scripts/build_dict.py",
+    "build:ext": "npm -w apps/extension run build",
+    "pack:ext": "npm -w apps/extension run pack",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.280",
+    "typescript": "^5.6.0"
+  }
+}

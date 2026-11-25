@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.zip
+# 大体积词库原始数据（构建脚本会自动下载，不入库）
+packages/dict-tools/data/ecdict.csv
+packages/dict-tools/data/lemma.en.txt
+packages/dict-tools/output/
+.DS_Store

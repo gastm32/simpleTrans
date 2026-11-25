@@ -1,0 +1,9 @@
+{
+  "name": "@snaplex/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "description": "随译 SnapLex 双端共享核心: 本地词典/词形还原/生词本/翻译引擎"
+}

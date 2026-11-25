@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@snaplex/core": ["./packages/core/src/index.ts"]
+    },
+    "baseUrl": "."
+  },
+  "include": ["packages/core/src/**/*.ts", "apps/*/src/**/*.ts"]
+}

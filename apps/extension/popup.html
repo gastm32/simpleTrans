@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 340px; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+         color: #0f172a; background: #f8fafc; font-size: 13px; }
+  header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
+           padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+  header .logo { width: 28px; height: 28px; border-radius: 7px; background: #fff;
+                 color: #1e3a8a; display: flex; align-items: center; justify-content: center;
+                 font-weight: 700; font-size: 15px; }
+  header h1 { font-size: 15px; font-weight: 600; }
+  header small { display: block; font-size: 11px; opacity: .75; font-weight: 400; }
+  section { background: #fff; margin: 10px; border-radius: 10px; padding: 12px 14px;
+            border: 1px solid #e2e8f0; }
+  h2 { font-size: 12px; color: #64748b; font-weight: 600; letter-spacing: .08em;
+       margin-bottom: 8px; text-transform: uppercase; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+  .row label { color: #334155; }
+  .switch { position: relative; width: 36px; height: 20px; background: #cbd5e1;
+            border-radius: 10px; cursor: pointer; transition: background .15s; flex: none; }
+  .switch.on { background: #2563eb; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px;
+                   height: 16px; background: #fff; border-radius: 50%; transition: left .15s; }
+  .switch.on::after { left: 18px; }
+  select, input[type="text"], input[type="password"] {
+    border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 6px; font-size: 12.5px;
+    max-width: 170px; background: #fff; }
+  .stat { font-size: 12px; color: #64748b; }
+  .list { max-height: 210px; overflow-y: auto; }
+  .list .item { display: flex; align-items: baseline; gap: 8px; padding: 6px 0;
+                border-bottom: 1px solid #f1f5f9; }
+  .list .item:last-child { border-bottom: none; }
+  .list .w { font-weight: 700; color: #1e3a8a; flex: none; }
+  .list .p { font-size: 11px; color: #0e7490; flex: none; }
+  .list .t { flex: 1; font-size: 12px; color: #475569; overflow: hidden;
+             white-space: nowrap; text-overflow: ellipsis; }
+  .list .del { border: none; background: transparent; cursor: pointer; color: #94a3b8;
+               font-size: 13px; flex: none; }
+  .list .del:hover { color: #dc2626; }
+  .empty { color: #94a3b8; text-align: center; padding: 14px 0; font-size: 12px; }
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  button.primary { flex: 1; background: #2563eb; color: #fff; border: none; border-radius: 7px;
+                   padding: 7px 0; font-size: 12.5px; cursor: pointer; }
+  button.primary:hover { background: #1d4ed8; }
+  button.ghost { flex: 1; background: #fff; color: #2563eb; border: 1px solid #bfdbfe;
+                 border-radius: 7px; padding: 7px 0; font-size: 12.5px; cursor: pointer; }
+  button.ghost:hover { background: #eff6ff; }
+  footer { text-align: center; color: #94a3b8; font-size: 11px; padding: 2px 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">译</div>
+  <h1>随译 SnapLex <small id="dict-stat">词库加载中…</small></h1>
+</header>
+
+<section>
+  <h2>功能开关</h2>
+  <div class="row"><label>划词查词 / 翻译</label><div class="switch on" id="sw-enabled"></div></div>
+  <div class="row"><label>选中句子自动翻译</label><div class="switch on" id="sw-phrase"></div></div>
+  <div class="row"><label>发音口音</label>
+    <select id="sel-accent"><option value="us">美音 🇺🇸</option><option value="uk">英音 🇬🇧</option></select>
+  </div>
+</section>
+
+<section>
+  <h2>翻译引擎</h2>
+  <div class="row"><label>引擎</label>
+    <select id="sel-engine">
+      <option value="mymemory">MyMemory（免Key）</option>
+      <option value="deepl">DeepL（质量更佳）</option>
+    </select>
+  </div>
+  <div class="row"><label>DeepL API Key</label>
+    <input type="password" id="in-deepl" placeholder="选填, Free档 Key 以 :fx 结尾" />
+  </div>
+</section>
+
+<section>
+  <h2>生词本 <span class="stat" id="wb-count"></span></h2>
+  <div class="list" id="wb-list"><div class="empty">暂无生词，网页上点 ⭐ 收藏</div></div>
+  <div class="btns">
+    <button class="ghost" id="btn-copy">复制为 Anki 文本</button>
+    <button class="ghost" id="btn-export">下载 .txt</button>
+    <button class="primary" id="btn-clear">清空</button>
+  </div>
+</section>
+
+<footer>v0.1.0 · 离线词库 25,000+ 词条</footer>
+<script src="popup.js"></script>
+</body>
+</html>

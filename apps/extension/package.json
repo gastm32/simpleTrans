@@ -1,0 +1,15 @@
+{
+  "name": "@snaplex/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "随译 SnapLex 浏览器插件 (Chrome / Edge, Manifest V3)",
+  "scripts": {
+    "build": "node build.mjs",
+    "icons": "python scripts/make_icons.py",
+    "pack": "node build.mjs && powershell -NoProfile -Command \"Compress-Archive -Path dist/* -DestinationPath snaplex-extension-v0.1.0.zip -Force\" && echo 打包完成: snaplex-extension-v0.1.0.zip"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "随译 SnapLex - 划词查词与翻译",
+  "version": "0.1.0",
+  "description": "选中单词即显音标与中文释义（内置离线词库，断网可用）；选中句子一键翻译；生词本支持 Anki 导出。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://api.mymemory.translated.net/*",
+    "https://api-free.deepl.com/*",
+    "https://api.deepl.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "随译 SnapLex",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["dict.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
