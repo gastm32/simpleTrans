@@ -4,21 +4,32 @@
 <meta charset="UTF-8" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 340px; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  body { width: 348px; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
          color: #0f172a; background: #f8fafc; font-size: 13px; }
-  header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
-           padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
-  header .logo { width: 28px; height: 28px; border-radius: 7px; background: #fff;
+  header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff;
+           padding: 13px 16px; display: flex; align-items: center; gap: 10px; }
+  header .logo { width: 28px; height: 28px; border-radius: 8px; background: #fff;
                  color: #1e3a8a; display: flex; align-items: center; justify-content: center;
-                 font-weight: 700; font-size: 15px; }
-  header h1 { font-size: 15px; font-weight: 600; }
-  header small { display: block; font-size: 11px; opacity: .75; font-weight: 400; }
+                 font-weight: 700; font-size: 14px; }
+  header h1 { font-size: 15px; font-weight: 600; flex: 1; }
+  header small { display: block; font-size: 11px; opacity: .8; font-weight: 400; }
+  .bridge-pill { font-size: 11px; padding: 3px 8px; border-radius: 99px;
+                 background: rgba(255,255,255,.15); color: #e2e8f0; white-space: nowrap; }
+  .bridge-pill.on { background: rgba(16,185,129,.25); color: #a7f3d0; }
   section { background: #fff; margin: 10px; border-radius: 10px; padding: 12px 14px;
             border: 1px solid #e2e8f0; }
-  h2 { font-size: 12px; color: #64748b; font-weight: 600; letter-spacing: .08em;
-       margin-bottom: 8px; text-transform: uppercase; }
-  .row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
-  .row label { color: #334155; }
+  h2 { font-size: 11.5px; color: #64748b; font-weight: 600; letter-spacing: .06em;
+       margin-bottom: 8px; }
+  .mode-bar { display: flex; background: #f1f5f9; border-radius: 999px; padding: 3px; gap: 3px; }
+  .mode-btn { flex: 1; border: none; background: transparent; color: #475569;
+              padding: 7px 0; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+              cursor: pointer; transition: all .15s; }
+  .mode-btn:hover { color: #0f172a; }
+  .mode-btn.active { background: #2563eb; color: #fff; box-shadow: 0 2px 6px rgba(37,99,235,.3); }
+  .mode-btn.active[data-mode="en"] { background: #334155; box-shadow: none; }
+  .mode-tip { font-size: 11.5px; color: #64748b; margin-top: 7px; line-height: 1.4; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; gap: 8px; }
+  .row label { color: #334155; flex: none; }
   .switch { position: relative; width: 36px; height: 20px; background: #cbd5e1;
             border-radius: 10px; cursor: pointer; transition: background .15s; flex: none; }
   .switch.on { background: #2563eb; }
@@ -26,10 +37,10 @@
                    height: 16px; background: #fff; border-radius: 50%; transition: left .15s; }
   .switch.on::after { left: 18px; }
   select, input[type="text"], input[type="password"] {
-    border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 6px; font-size: 12.5px;
-    max-width: 170px; background: #fff; }
+    border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 7px; font-size: 12px;
+    width: 180px; background: #fff; }
   .stat { font-size: 12px; color: #64748b; }
-  .list { max-height: 210px; overflow-y: auto; }
+  .list { max-height: 165px; overflow-y: auto; }
   .list .item { display: flex; align-items: baseline; gap: 8px; padding: 6px 0;
                 border-bottom: 1px solid #f1f5f9; }
   .list .item:last-child { border-bottom: none; }
@@ -40,56 +51,60 @@
   .list .del { border: none; background: transparent; cursor: pointer; color: #94a3b8;
                font-size: 13px; flex: none; }
   .list .del:hover { color: #dc2626; }
-  .empty { color: #94a3b8; text-align: center; padding: 14px 0; font-size: 12px; }
-  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .empty { color: #94a3b8; text-align: center; padding: 12px 0; font-size: 12px; }
+  .btns { display: flex; gap: 8px; margin-top: 8px; }
   button.primary { flex: 1; background: #2563eb; color: #fff; border: none; border-radius: 7px;
-                   padding: 7px 0; font-size: 12.5px; cursor: pointer; }
-  button.primary:hover { background: #1d4ed8; }
+                   padding: 6px 0; font-size: 12px; cursor: pointer; }
   button.ghost { flex: 1; background: #fff; color: #2563eb; border: 1px solid #bfdbfe;
-                 border-radius: 7px; padding: 7px 0; font-size: 12.5px; cursor: pointer; }
-  button.ghost:hover { background: #eff6ff; }
+                 border-radius: 7px; padding: 6px 0; font-size: 12px; cursor: pointer; }
   footer { text-align: center; color: #94a3b8; font-size: 11px; padding: 2px 0 10px; }
 </style>
 </head>
 <body>
 <header>
   <div class="logo">译</div>
-  <h1>随译 SnapLex <small id="dict-stat">词库加载中…</small></h1>
+  <h1>trans <small id="dict-stat">词库加载中…</small></h1>
+  <span class="bridge-pill" id="bridge-pill">桌面未联动</span>
 </header>
 
 <section>
-  <h2>功能开关</h2>
-  <div class="row"><label>划词查词 / 翻译</label><div class="switch on" id="sw-enabled"></div></div>
-  <div class="row"><label>选中句子自动翻译</label><div class="switch on" id="sw-phrase"></div></div>
-  <div class="row"><label>发音口音</label>
-    <select id="sel-accent"><option value="us">美音 🇺🇸</option><option value="uk">英音 🇬🇧</option></select>
+  <h2>全界面语言模式（与桌面悬浮按钮双向同步）</h2>
+  <div class="mode-bar">
+    <button class="mode-btn active" data-mode="en">EN 原文</button>
+    <button class="mode-btn" data-mode="bi">双语对照</button>
+    <button class="mode-btn" data-mode="zh">纯中文</button>
   </div>
+  <div class="mode-tip">在「纯中文」模式下，鼠标悬停任意段落可随时窥视原英文。</div>
 </section>
 
 <section>
-  <h2>翻译引擎</h2>
-  <div class="row"><label>引擎</label>
+  <h2>大模型与引擎（桌面启动时自动共享桌面 Kimi 与缓存）</h2>
+  <div class="row"><label>独立引擎</label>
     <select id="sel-engine">
+      <option value="kimi">Kimi 大模型（推荐）</option>
+      <option value="google">Google 翻译（免Key）</option>
       <option value="mymemory">MyMemory（免Key）</option>
-      <option value="deepl">DeepL（质量更佳）</option>
+      <option value="deepl">DeepL（需Key）</option>
     </select>
   </div>
-  <div class="row"><label>DeepL API Key</label>
-    <input type="password" id="in-deepl" placeholder="选填, Free档 Key 以 :fx 结尾" />
+  <div class="row"><label>Kimi API Key</label>
+    <input type="password" id="in-kimi" placeholder="桌面已联动时可留空" />
   </div>
+  <div class="row"><label>划词查词 / 翻译</label><div class="switch on" id="sw-enabled"></div></div>
+  <div class="row"><label>选中句子自动翻译</label><div class="switch on" id="sw-phrase"></div></div>
 </section>
 
 <section>
   <h2>生词本 <span class="stat" id="wb-count"></span></h2>
   <div class="list" id="wb-list"><div class="empty">暂无生词，网页上点 ⭐ 收藏</div></div>
   <div class="btns">
-    <button class="ghost" id="btn-copy">复制为 Anki 文本</button>
-    <button class="ghost" id="btn-export">下载 .txt</button>
+    <button class="ghost" id="btn-copy">复制 Anki</button>
+    <button class="ghost" id="btn-export">导出 .txt</button>
     <button class="primary" id="btn-clear">清空</button>
   </div>
 </section>
 
-<footer>v0.1.0 · 离线词库 25,000+ 词条</footer>
+<footer>v0.2.0 · trans 双端联动版</footer>
 <script src="popup.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /**
- * 随译 SnapLex 插件构建脚本
+ * trans 插件构建脚本
  * esbuild 打包 TS -> dist/ + 拷贝静态资源, 产出可直接「加载已解压的扩展程序」的目录
  */
 import { build } from "esbuild";
@@ -48,7 +48,7 @@ async function main() {
 
   console.log("\n✅ 构建完成: apps/extension/dist/");
   console.log("   开发调试: chrome://extensions -> 开发者模式 -> 加载已解压的扩展程序 -> 选 dist 目录");
-  console.log("   打包上架: npm -w apps/extension run pack -> snaplex-extension-v{版本}.zip");
+  console.log("   打包上架: npm -w apps/extension run pack -> trans-v{版本}.zip");
 }
 
 main().catch((e) => {

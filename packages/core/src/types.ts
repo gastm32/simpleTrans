@@ -1,5 +1,5 @@
 /**
- * 随译 SnapLex 核心类型定义
+ * trans 核心类型定义
  * 双端共享: 浏览器插件 / 桌面端
  */
 
@@ -64,9 +64,16 @@ export interface TranslateEngine {
   translate(text: string, from: string, to: string): Promise<string>;
 }
 
-/** 插件消息协议 (content <-> background) */
+/** 全界面三态模式: en=英语原样 | bi=双语对照 | zh=纯中文 */
+export type PageMode = "en" | "bi" | "zh";
+
+/** 插件消息协议 (content <-> background <-> desktop bridge) */
 export const MSG = {
   TRANSLATE: "snaplex:translate",
+  TRANSLATE_BATCH: "snaplex:translate:batch",
+  PAGE_MODE_SET: "snaplex:pageMode:set",
+  PAGE_MODE_GET: "snaplex:pageMode:get",
+  BRIDGE_STATUS: "snaplex:bridge:status",
   WORD_GET: "snaplex:wordbook:get",
   WORD_ADD: "snaplex:wordbook:add",
   WORD_REMOVE: "snaplex:wordbook:remove",
@@ -82,8 +89,16 @@ export interface ExtensionSettings {
   autoTranslatePhrase: boolean;
   /** 发音口音 */
   accent: "us" | "uk";
-  /** 翻译引擎 id: mymemory | deepl */
+  /** 翻译引擎 id: kimi | google | mymemory | deepl */
   engine: string;
   /** DeepL API Key (可选) */
   deeplKey: string;
+  /** Kimi API Key (可选；若桌面端已运行则自动优先复用桌面端 Kimi 与缓存) */
+  kimiKey?: string;
+  /** Kimi API 端点 (留空自动探测 .cn / .ai) */
+  kimiBaseUrl?: string;
+  /** Kimi 模型 (留空自动选最快可用模型) */
+  kimiModel?: string;
+  /** 当前三态模式 */
+  pageMode?: PageMode;
 }

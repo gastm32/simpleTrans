@@ -5,4 +5,14 @@ dist/
 packages/dict-tools/data/ecdict.csv
 packages/dict-tools/data/lemma.en.txt
 packages/dict-tools/output/
+# 本地密钥配置与缓存（绝不入库）
+config.local.json
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+apps/desktop/build/
+apps/desktop/dist/
+apps/desktop/dict.json
+apps/desktop/*.spec
 .DS_Store

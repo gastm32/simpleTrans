@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-随译 SnapLex 词库构建脚本
+trans 词库构建脚本
 ========================
 输入:
   data/ecdict.csv   - ECDICT 完整词典 (skywind3000, MIT License, ~77万词条)
@@ -150,7 +150,7 @@ def build_lemma(entries: dict) -> dict:
 
 def main():
     print("=" * 56)
-    print("随译 SnapLex 词库构建")
+    print("trans 词库构建")
     print("=" * 56)
 
     rows, total = load_entries()

@@ -1,8 +1,8 @@
 {
-  "name": "snaplex",
-  "version": "0.1.0",
+  "name": "trans",
+  "version": "0.2.0",
   "private": true,
-  "description": "随译 SnapLex - 截图翻译 + 划词查词英语学习工具（monorepo）",
+  "description": "trans - 一键三态全界面翻译工具（桌面覆盖层 + 浏览器插件双端联动）",
   "workspaces": [
     "packages/*",
     "apps/*"

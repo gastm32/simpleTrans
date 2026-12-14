@@ -1,16 +1,15 @@
 /**
- * 随译 SnapLex - Popup 设置页
- * 开关 / 引擎设置 / 生词本管理 / Anki 导出
+ * trans - Popup 设置页
+ * 顶部三态模式切换（与桌面悬浮按钮双向联动）/ 引擎设置 / 生词本管理
  */
 import { MSG, exportAnki } from "@snaplex/core";
-import type { ExtensionSettings, WordRecord } from "@snaplex/core";
+import type { ExtensionSettings, PageMode, WordRecord } from "@snaplex/core";
 
 let settings: ExtensionSettings | null = null;
 let records: WordRecord[] = [];
+let currentMode: PageMode = "en";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-
-/* ---------- 消息 ---------- */
 
 function send(type: string, payload: object = {}): Promise<any> {
   return new Promise((resolve) => {
@@ -21,18 +20,42 @@ function send(type: string, payload: object = {}): Promise<any> {
   });
 }
 
-/* ---------- 初始化 ---------- */
-
 async function boot(): Promise<void> {
   settings = await send(MSG.SETTINGS_GET);
-  records = (await send(MSG.WORD_GET)).records ?? [];
+  const modeInfo = await send(MSG.PAGE_MODE_GET);
+  currentMode = (modeInfo?.mode as PageMode) ?? "en";
+  updateBridgePill(Boolean(modeInfo?.bridgeConnected));
+  renderModeBar();
+
+  records = (await send(MSG.WORD_GET))?.records ?? [];
   renderSettings();
   renderWordbook();
   void updateDictStat();
 }
 
+function updateBridgePill(connected: boolean): void {
+  const pill = $("bridge-pill");
+  pill.classList.toggle("on", connected);
+  pill.textContent = connected ? "桌面已联动 ✓" : "桌面未启动";
+}
+
+function renderModeBar(): void {
+  document.querySelectorAll<HTMLButtonElement>(".mode-btn").forEach((btn) => {
+    const m = btn.dataset.mode as PageMode;
+    btn.classList.toggle("active", m === currentMode);
+  });
+}
+
+document.querySelectorAll<HTMLButtonElement>(".mode-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const mode = btn.dataset.mode as PageMode;
+    currentMode = mode;
+    renderModeBar();
+    await send(MSG.PAGE_MODE_SET, { mode, syncDesktop: true });
+  });
+});
+
 async function updateDictStat(): Promise<void> {
-  // popup 页可直接 fetch 扩展内资源, 顺便校验词库可用性
   try {
     const res = await fetch(chrome.runtime.getURL("dict.json"));
     const head = (await res.json()) as { count?: number };
@@ -42,21 +65,18 @@ async function updateDictStat(): Promise<void> {
   }
 }
 
-/* ---------- 设置渲染与交互 ---------- */
-
 function renderSettings(): void {
   if (!settings) return;
   bindSwitch($("sw-enabled"), settings.enabled, (v) => save({ enabled: v }));
   bindSwitch($("sw-phrase"), settings.autoTranslatePhrase, (v) => save({ autoTranslatePhrase: v }));
-  const accent = $("sel-accent") as HTMLSelectElement;
-  accent.value = settings.accent;
-  accent.addEventListener("change", () => save({ accent: accent.value as "us" | "uk" }));
+
   const engine = $("sel-engine") as HTMLSelectElement;
-  engine.value = settings.engine;
+  engine.value = settings.engine || "kimi";
   engine.addEventListener("change", () => save({ engine: engine.value }));
-  const deepl = $("in-deepl") as HTMLInputElement;
-  deepl.value = settings.deeplKey ?? "";
-  deepl.addEventListener("change", () => save({ deeplKey: deepl.value.trim() }));
+
+  const kimi = $("in-kimi") as HTMLInputElement;
+  kimi.value = settings.kimiKey ?? "";
+  kimi.addEventListener("change", () => save({ kimiKey: kimi.value.trim() }));
 }
 
 function bindSwitch(el: HTMLElement, initial: boolean, onChange: (v: boolean) => void): void {
@@ -71,8 +91,6 @@ function bindSwitch(el: HTMLElement, initial: boolean, onChange: (v: boolean) =>
 async function save(patch: Partial<ExtensionSettings>): Promise<void> {
   settings = await send(MSG.SETTINGS_SET, { patch });
 }
-
-/* ---------- 生词本 ---------- */
 
 function renderWordbook(): void {
   const list = $("wb-list");
@@ -112,7 +130,7 @@ $("btn-export").addEventListener("click", () => {
   const blob = new Blob([exportAnki(records)], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `snaplex-wordbook-${new Date().toISOString().slice(0, 10)}.txt`;
+  a.download = `trans-wordbook-${new Date().toISOString().slice(0, 10)}.txt`;
   a.click();
   URL.revokeObjectURL(a.href);
 });
